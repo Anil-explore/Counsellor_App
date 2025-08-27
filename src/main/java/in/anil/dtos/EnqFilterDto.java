@@ -1,8 +1,6 @@
 package in.anil.dtos;
 
-import lombok.Data;
 
-@Data
 public class EnqFilterDto {
 
 	private String classMode;

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Counseller App</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+	<div class="container d-flex justify-content-center align-items-center vh-100">
+		<div class="card p-4 shadow rounded" style="max-width: 400px; width: 100%;">
+			<h1 class="text-center mb-4">Login</h1>
+
+			<!-- Error Message -->
+			<p th:if="${failure}" th:text="${failure}" class="alert alert-danger text-center" role="alert"></p>
+
+			<!-- Login Form -->
+			<form th:action="@{/validate}" th:object="${counseller}" method="post">
+				<div class="mb-3">
+					<label for="email" class="form-label">Email</label>
+					<input type="text" th:field="*{email}" class="form-control" id="email" required />
+				</div>
+
+				<div class="mb-3">
+					<label for="password" class="form-label">Password</label>
+					<input type="password" th:field="*{password}" class="form-control" id="password" required />
+				</div>
+
+				<div class="d-grid">
+					<button type="submit" class="btn btn-primary">Login</button>
+				</div>
+			</form>
+			<div class="text-center mt-3">
+				<a th:href="@{/register}" class="text-decoration-none fw-bold">Registration Page</a>
+			</div>
+		</div>
+
+	</div>
+
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
